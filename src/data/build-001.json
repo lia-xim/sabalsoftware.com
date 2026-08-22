@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "build-001",
+  "status": "recorded",
+  "recordedAt": "2026-08-22T16:28:32.095Z",
+  "command": "npm run build",
+  "runtime": {
+    "node": "v24.15.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "input": {
+    "framework": "Astro 7.2.4",
+    "sourceFiles": 40,
+    "sourceBytes": 775154,
+    "sourceTreeSha256": "6a3aa594761792ee9341ae5f6752d3a22cd1ef915d41cb9e5c07bda5a9f5db59"
+  },
+  "output": {
+    "publicPages": 7,
+    "files": 31,
+    "bytes": 851931,
+    "treeSha256": "f999fa2063a339951ac30c4d06b721d5def41b91de9a5dc1370c05b9b6b10ff9"
+  },
+  "limits": [
+    "No embedded target was tested.",
+    "No historical Linux instruction or binary was restored.",
+    "The first recorded build precedes the evidence page that displays its result."
+  ]
+}

@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout
+  title="Method and sources — Sabal Software"
+  description="How Sabal Software separates observations, sources, reproductions, review and limits."
+  path="/method/"
+>
+  <PageIntro
+    title="Evidence is part of the deliverable."
+    lead="A note is not complete when the prose sounds plausible. It is complete when the inputs, environment, observations, sources and limits can be inspected."
+    meta="Method version 1 · 22 August 2026"
+  />
+  <div class="document-wrap">
+    <article class="document-section prose" data-reveal>
+      <h2>Observe</h2>
+      <p>We begin with a concrete system, URL, source tree or build. The question is narrow enough to fail. Conditions that could change the result are recorded before a conclusion is written.</p>
+
+      <h2>Record</h2>
+      <p>Commands, versions, routes, status codes, checksums and relevant output are preserved with the note. A passing command is evidence for that command at that time; it is not proof of production behavior or indexation.</p>
+
+      <h2>Re-run</h2>
+      <p>Another operator should be able to repeat the path without access to a private anecdote. If a run depends on credentials, paid data, special hardware or a third-party account, the dependency is named rather than hidden.</p>
+
+      <h2>Review</h2>
+      <p>Embedded-Linux instructions need a named qualified reviewer and a declared target. Historical text needs source, date, attribution and rights evidence. This launch has neither published category: it documents only the new site's own build.</p>
+
+      <h2>Source hierarchy</h2>
+      <ol>
+        <li>Direct output from the system under test.</li>
+        <li>Official documentation, standards and maintained upstream repositories.</li>
+        <li>Dated archive captures used only as historical evidence.</li>
+        <li>Independent references that establish use or citation, not endorsement.</li>
+      </ol>
+
+      <h2>Failure policy</h2>
+      <p>Failed commands, missing access and unresolved rights remain in the record when they change the conclusion. We do not convert an unknown into a smooth story.</p>
+
+      <h2>Current source register</h2>
+      <ul class="source-list">
+        <li><time>2004-08-10</time><span><a href="https://web.archive.org/web/20040810104506id_/http://sabalsoftware.com:80/articles.php">Archived Sabal article index</a> — eight historical Linux article titles and the page-level attribution condition.</span></li>
+        <li><time>current</time><span><a href="https://valgrind.org/gallery/press_media.html">Valgrind press and media</a> — independent citation of the 2003 reliable-code article.</span></li>
+        <li><time>2004</time><span><a href="https://community.hpe.com/t5/operating-system-linux/have-anyone-tried-kernel-2-6-2/td-p/3186858">HPE Community thread</a> — historical recommendation of the Red Hat 8 / kernel 2.6 path.</span></li>
+        <li><time>FreeBSD 5.2.1</time><span><a href="https://man.freebsd.org/cgi/man.cgi?manpath=FreeBSD+5.2.1-RELEASE+and+Ports&query=hypersrc&sektion=1">FreeBSD hypersrc manual</a> — program description, author and GPL statement.</span></li>
+        <li><time>2001–2013</time><span><a href="https://www.freshports.org/devel/hypersrc/">FreshPorts hypersrc record</a> and <a href="https://lwn.net/2001/0208/bylicense.php3">LWN license listing</a> — package history only; no binary is redistributed here.</span></li>
+        <li><time>2026-08-22</time><span><a href="https://rdap.org/domain/sabalsoftware.com">RDAP record</a> — current registration and nameserver evidence.</span></li>
+        <li><time>current</time><span><a href="https://www.sabaltech.com/company/about">Sabal Tech</a> — a separate active software business considered in the name-collision review.</span></li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

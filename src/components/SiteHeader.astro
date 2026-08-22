@@ -1,0 +1,22 @@
+---
+import { navRoutes } from '../config/routes.mjs';
+---
+
+<header class="site-header">
+  <a class="wordmark" href="/" aria-label="Sabal Software home">
+    <img src="/brand-symbol.png" width="28" height="28" alt="" />
+    <span>SABAL SOFTWARE</span>
+  </a>
+  <nav class="desktop-nav" aria-label="Primary navigation">
+    {navRoutes.map((route) => <a href={route.path}>{route.label}</a>)}
+  </nav>
+  <a class="header-action" href="/notes/build-001/">Read the first build <span aria-hidden="true">→</span></a>
+  <details class="mobile-nav">
+    <summary>Menu</summary>
+    <nav aria-label="Mobile navigation">
+      {navRoutes.map((route) => <a href={route.path}>{route.label}</a>)}
+      <a href="/imprint/">Imprint</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </details>
+</header>

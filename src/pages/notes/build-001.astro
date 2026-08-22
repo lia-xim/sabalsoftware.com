@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import build from '../../data/build-001.json';
+
+const recorded = build.status === 'recorded';
+const treeHash = build.output.treeSha256 ?? 'pending first measurement';
+---
+
+<BaseLayout
+  title="Build 001: the site as the specimen — Sabal Software"
+  description="A reproducible engineering note for the first Astro production build of the new sabalsoftware.com."
+  path="/notes/build-001/"
+  type="article"
+>
+  <PageIntro
+    title="Build 001: the site as the specimen."
+    lead="The first test is deliberately close to home: this repository, from empty directory to production bundle."
+    meta="Engineering note · 22 August 2026 · independently produced"
+  />
+  <div class="document-wrap">
+    <article class="document-section prose" data-reveal>
+      <div class="notice">
+        <strong>Scope boundary</strong>
+        This is a web-build reproducibility record. It does not test an embedded target, Linux kernel, driver, board-support package or historical Sabal instruction.
+      </div>
+
+      <h2>Question</h2>
+      <p>Can a new Astro site be built from a declared source tree, produce a static bundle with a known route contract, and leave behind enough evidence for another person to inspect what was actually shipped?</p>
+
+      <h2>Starting point</h2>
+      <p>The working directory contained no website implementation. The new repository uses Astro, the official Astro sitemap integration, locally served fonts and a small Vercel function that returns real <code>410 Gone</code> responses for explicitly retired spam cohorts.</p>
+
+      <h2>Method</h2>
+      <ol>
+        <li>Declare the seven public pages in one route registry.</li>
+        <li>Keep index state in one validated configuration used by meta robots, <code>robots.txt</code>, sitemap inclusion and Vercel headers.</li>
+        <li>Build the static bundle with <code>npm run build</code>.</li>
+        <li>Hash every source input and every output file with SHA-256.</li>
+        <li>Run route, canonical, robots, sitemap, broken-link and forbidden-claim checks.</li>
+        <li>Record what the test does not establish.</li>
+      </ol>
+
+      <h2>Recorded observations</h2>
+      <dl class="metric-grid">
+        <div class="metric"><dt>Status</dt><dd>{build.status}</dd></div>
+        <div class="metric"><dt>Recorded</dt><dd>{build.recordedAt ?? 'pending'}</dd></div>
+        <div class="metric"><dt>Node</dt><dd>{build.runtime.node}</dd></div>
+        <div class="metric"><dt>Platform</dt><dd>{build.runtime.platform} / {build.runtime.architecture}</dd></div>
+        <div class="metric"><dt>Source inputs</dt><dd>{build.input.sourceFiles ?? 'pending'} files · {build.input.sourceBytes ?? 'pending'} bytes</dd></div>
+        <div class="metric"><dt>Output</dt><dd>{build.output.files ?? 'pending'} files · {build.output.bytes ?? 'pending'} bytes</dd></div>
+        <div class="metric"><dt>Public pages</dt><dd>{build.output.publicPages}</dd></div>
+        <div class="metric"><dt>Output tree SHA-256</dt><dd class="mono">{treeHash}</dd></div>
+      </dl>
+      <div class="copy-row">
+        <button class="copy-button" type="button" data-copy={treeHash} disabled={!recorded}>Copy output digest</button>
+        <span class="mono" role="status" aria-live="polite" data-copy-status>{recorded ? 'Digest ready.' : 'First measurement pending.'}</span>
+      </div>
+
+      <h2>Code and build evidence</h2>
+      <p>The committed record is <a href="https://github.com/lia-xim/sabalsoftware.com/blob/main/evidence/build-001.json">evidence/build-001.json</a>. Every deployed build also emits <a href="/build-evidence.json">/build-evidence.json</a> from the output it just produced.</p>
+      <pre class="code-frame"><code>npm ci
+npm run check
+npm run build
+npm test</code></pre>
+
+      <h2>Limits</h2>
+      <ul>
+        {build.limits.map((limit) => <li>{limit}</li>)}
+        <li>A successful build does not prove browser quality, DNS correctness, HTTPS, indexation or the safety of historical Linux material.</li>
+        <li>Build timing is not claimed as a benchmark because this run was not performed in a controlled hardware environment.</li>
+      </ul>
+
+      <h2>Result</h2>
+      <p>{recorded ? 'The first production bundle was recorded with source and output digests. The evidence can be re-generated, compared and challenged.' : 'The method is in place, but the first production measurement has not yet been recorded. This page will not claim success early.'}</p>
+    </article>
+  </div>
+  <script is:inline>
+    const button = document.querySelector('[data-copy]');
+    const status = document.querySelector('[data-copy-status]');
+    button?.addEventListener('click', async () => {
+      const value = button.getAttribute('data-copy');
+      if (!value) return;
+      try {
+        await navigator.clipboard.writeText(value);
+        if (status) status.textContent = 'Digest copied.';
+      } catch {
+        if (status) status.textContent = 'Copy failed; select the digest above.';
+      }
+    });
+  </script>
+</BaseLayout>

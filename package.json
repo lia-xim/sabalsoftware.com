@@ -1,0 +1,35 @@
+{
+  "name": "sabalsoftware-com",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "config:generate": "node scripts/generate-vercel-config.mjs",
+    "prebuild": "npm run config:generate",
+    "build:site": "astro build",
+    "build": "astro build && node scripts/generate-build-evidence.mjs",
+    "evidence:record": "npm run build && node scripts/generate-build-evidence.mjs --record",
+    "check": "astro check",
+    "test": "node --test tests/*.test.mjs",
+    "qa": "npm run check && npm run build && npm run test",
+    "qa:browser": "node scripts/browser-qa.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.3",
+    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource-variable/newsreader": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "astro": "7.2.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "@axe-core/playwright": "4.13.0",
+    "axe-core": "4.13.0",
+    "playwright": "1.62.1",
+    "typescript": "6.0.3"
+  }
+}

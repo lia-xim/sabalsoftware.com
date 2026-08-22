@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout
+  title="History and new ownership — Sabal Software"
+  description="A source-based chronology separating Sabal Software's early Linux publication, later contamination and the independent 2026 relaunch."
+  path="/history/"
+>
+  <PageIntro
+    title="The domain has several histories. They are not one story."
+    lead="The early technical publication, later parking and spam, and the current project are separate cohorts with different authors, risks and rights."
+    meta="New ownership disclosure · updated 22 August 2026"
+  />
+  <div class="document-wrap">
+    <article class="document-section prose" data-reveal>
+      <div class="notice">
+        <strong>No succession claim</strong>
+        The current operator acquired the domain name. He did not acquire the former company, authors, customers, products, support obligations, archives, logo or general rights in the old material.
+      </div>
+
+      <h2>2003–2004: Linux engineering publication</h2>
+      <p>Archived pages describe a small Central Florida Linux consulting company. A 10 August 2004 article index lists eight pieces on embedded Linux software, kernel/module debugging, latency, reliable code, GNU cross-compilers, User-Mode Linux, DMA and network drivers.</p>
+      <p>The same archived index contains a narrow permission to copy, distribute, link and reformat those articles when authorship is indicated. That page is evidence of a stated condition, not a transfer of the former company, logo, code, identities or every later page. No article is republished here.</p>
+
+      <h2>Independent technical references</h2>
+      <p>Valgrind's official media page attributes “Developing Reliable Linux Code” to Jim Brooks and Sabal Software in October 2003. An HPE Community thread points to the historical Red Hat 8 / kernel 2.6 article. FreeBSD, FreshPorts and LWN preserve records for the GPL source browser <code>hypersrc</code>. These links establish historical publication and use; they do not endorse the current owner.</p>
+
+      <h2>2007: parking cohort</h2>
+      <p>The bounded Wayback sample contains 91 successful HTML URLs from 2007, dominated by parked search-query pages. They are not treated as part of the technical publication and are not redirected to the new homepage.</p>
+
+      <h2>2015 and later: unrelated and unsafe cohorts</h2>
+      <p>The sample contains 44 pages from 2015, including health, hormone, affiliate, property and generic commercial topics. Later captures include unrelated French marketing material. Known spam and unsafe paths receive <code>410 Gone</code>; other unsupported paths remain <code>404 Not Found</code>.</p>
+
+      <h2>2026: an independent new project</h2>
+      <p>Matthias Ramahi acquired the domain in a Namecheap auction in August 2026. This site begins with new code, new writing, a new visual identity and a public evidence contract. The first note tests the site build itself. Historical technical instructions remain unpublished until rights, target environment and qualified review are complete.</p>
+
+      <h2>Known historical URL decisions</h2>
+      <div class="table-scroll" role="region" aria-label="Known historical URL decisions" tabindex="0">
+        <table class="fact-table">
+        <thead><tr><th>URL cohort</th><th>Current action</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td><code>/article_reliableCode.php</code> and other 2003–2004 article paths</td><td>404</td><td>No independently reproduced, reviewed and rights-cleared equivalent is published.</td></tr>
+          <tr><td><code>/2015/04/*</code></td><td>410</td><td>Deliberately retired health, affiliate, property and unrelated commercial cohort.</td></tr>
+          <tr><td><code>/apprendre-le-developpement-de-jeux-videos/*</code></td><td>410</td><td>Unrelated later marketing cohort with no rights-safe equivalent.</td></tr>
+          <tr><td>Unknown paths</td><td>404</td><td>No catch-all homepage redirect and no claim of permanent retirement without evidence.</td></tr>
+        </tbody>
+        </table>
+      </div>
+    </article>
+  </div>
+</BaseLayout>

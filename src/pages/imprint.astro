@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../config/site.mjs';
+---
+
+<BaseLayout
+  title="Imprint — Sabal Software"
+  description="Provider identification and contact details for sabalsoftware.com."
+  path="/imprint/"
+  noindex
+>
+  <PageIntro title="Imprint" lead="Provider identification for sabalsoftware.com." meta="Legal information · Germany" />
+  <div class="document-wrap">
+    <article class="document-section prose" data-reveal>
+      <h2>Information pursuant to § 5 DDG</h2>
+      <p><strong>{site.owner.name}</strong><br />{site.owner.addressLines.map((line: string) => <>{line}<br /></>)}</p>
+      <p>Email: <a href={`mailto:${site.owner.email}`}>{site.owner.email}</a></p>
+
+      <h2>Responsible for editorial content</h2>
+      <p>{site.owner.name}<br />Kempener Straße 44<br />40699 Erkrath<br />Germany</p>
+
+      <h2>Liability for content</h2>
+      <p>We prepare the content of this site with care. General laws apply to our own content. If we become aware of a specific legal infringement, we will review and, where required, remove or correct the affected material.</p>
+
+      <h2>External links</h2>
+      <p>External links point to third-party evidence and documentation. The respective provider is responsible for its content. Links are reviewed when added; continuous monitoring is not reasonable without a specific indication of an infringement.</p>
+
+      <h2>Copyright and historical rights</h2>
+      <p>New material on this site is protected by applicable copyright law. Historical evidence is separately attributed. The current operator does not claim blanket rights in the former company's content, code, images, identity or customer relationships. See <a href="/rights/">Rights &amp; corrections</a>.</p>
+    </article>
+  </div>
+</BaseLayout>

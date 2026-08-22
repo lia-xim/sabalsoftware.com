@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "domain": "sabalsoftware.com",
+  "reviewedAt": "2026-08-22",
+  "reviewer": "Codex implementation agent",
+  "rules": {
+    "unknown": "404",
+    "catchAllHomepageRedirect": false
+  },
+  "actions": [
+    {
+      "cohort": "2003-2004-technical-articles",
+      "paths": [
+        "/article_bluetooth.php",
+        "/article_buildingKernel26OnRedhat8.php",
+        "/article_debuggingKernelModules.php",
+        "/article_dma_hw.php",
+        "/article_embeddedLinuxSoftware.php",
+        "/article_emulatingLinux.php",
+        "/article_installingGnuCrossCompiler.php",
+        "/article_linuxNetworkDriver.php",
+        "/article_measuringLatencyInLinux.php",
+        "/article_reliableCode.php",
+        "/article_testingInsideUserModeLinux.php"
+      ],
+      "action": "404",
+      "reason": "No independently reproduced, rights-cleared and technically reviewed equivalent is published. A 404 preserves the possibility of later evidence-led restoration."
+    },
+    {
+      "cohort": "2015-unrelated-yimyl-affiliate",
+      "pathPattern": "/2015/04/*",
+      "action": "410",
+      "reason": "Deliberately retired health, hormone, affiliate, property and unrelated commercial content."
+    },
+    {
+      "cohort": "later-unrelated-french-marketing",
+      "pathPattern": "/apprendre-le-developpement-de-jeux-videos/*",
+      "action": "410",
+      "reason": "Deliberately retired unrelated later marketing cohort with no rights-safe equivalent."
+    },
+    {
+      "cohort": "legacy-download-and-personal-support",
+      "pathPatterns": ["/downloads/*", "/download/*", "/inquiry.php", "/contact.php"],
+      "action": "410",
+      "reason": "No unverified binaries, former support identity or personal-contact endpoint is retained."
+    }
+  ]
+}

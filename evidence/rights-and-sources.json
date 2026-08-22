@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "domain": "sabalsoftware.com",
+  "newOwnershipDate": "2026-08-21",
+  "currentOperator": "Matthias Ramahi",
+  "continuity": "independent_new_ownership_no_succession",
+  "copiedHistoricalAssets": [],
+  "publishedHistoricalArticles": [],
+  "publishedHistoricalBinaries": [],
+  "sources": [
+    {
+      "id": "wayback-articles-2004-08-10",
+      "url": "https://web.archive.org/web/20040810104506id_/http://sabalsoftware.com:80/articles.php",
+      "supports": ["eight historical Linux article titles", "archived page-level attribution condition"],
+      "rightsBoundary": "Evidence only. No article is republished by this build."
+    },
+    {
+      "id": "valgrind-press-media",
+      "url": "https://valgrind.org/gallery/press_media.html",
+      "supports": ["independent citation of Developing Reliable Linux Code by Jim Brooks, Sabal Software, October 2003"],
+      "rightsBoundary": "Citation does not endorse the current owner."
+    },
+    {
+      "id": "hpe-kernel-thread",
+      "url": "https://community.hpe.com/t5/operating-system-linux/have-anyone-tried-kernel-2-6-2/td-p/3186858",
+      "supports": ["historical recommendation of article_buildingKernel26OnRedhat8.php"],
+      "rightsBoundary": "Historical link evidence only; no obsolete commands are reproduced."
+    },
+    {
+      "id": "freebsd-hypersrc-man",
+      "url": "https://man.freebsd.org/cgi/man.cgi?manpath=FreeBSD+5.2.1-RELEASE+and+Ports&query=hypersrc&sektion=1",
+      "supports": ["hypersrc description", "Jim Brooks authorship", "GPL statement"],
+      "rightsBoundary": "No source or binary is redistributed."
+    },
+    {
+      "id": "rdap-current",
+      "url": "https://rdap.org/domain/sabalsoftware.com",
+      "supports": ["current registration and nameserver evidence"],
+      "rightsBoundary": "Registration does not transfer former content or identity."
+    }
+  ],
+  "unresolved": [
+    "former-company legal status and successor relationships",
+    "trademark and active-name clearance",
+    "complete current backlink target graph",
+    "named qualified Embedded-Linux reviewer",
+    "Search Console security issues and manual actions"
+  ]
+}

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../config/site.mjs';
+---
+
+<BaseLayout
+  title="Rights, attribution and corrections — Sabal Software"
+  description="Rights boundaries, attribution policy and the correction or removal contact for the new sabalsoftware.com."
+  path="/rights/"
+>
+  <PageIntro
+    title="Rights are documented, not implied."
+    lead="A domain purchase does not transfer a former company's identity, archives, customers, authors, marks, code or support obligations."
+    meta="Rights and corrections policy · 22 August 2026"
+  />
+  <div class="document-wrap">
+    <article class="document-section prose" data-reveal>
+      <h2>What is new here</h2>
+      <p>The current site's code, design system and published 2026 notes are new work commissioned and operated by {site.owner.name}. The geometric symbol and circuit/frond visual language are new; they do not reuse the former site's palm image or wordmark artwork.</p>
+
+      <h2>What is not claimed</h2>
+      <ul>
+        <li>No legal or commercial succession to the former Sabal Software company.</li>
+        <li>No ownership of former authors, customer relationships, testimonials, products or support correspondence.</li>
+        <li>No blanket right to archived text, code, images, logos, downloads or personal data.</li>
+        <li>No endorsement by Valgrind, HPE, FreeBSD, FreshPorts, LWN or any other historical reference.</li>
+      </ul>
+
+      <h2>Historical material</h2>
+      <p>An archived 2004 index states a conditional permission for the eight articles listed there. Before any restoration, the exact page, author, snapshot, permission scope, current technical safety and reviewer must be recorded. No historical article or binary is currently served.</p>
+
+      <h2>Corrections, attribution, removal and collaboration</h2>
+      <p>If you are a former operator, author, rights holder, maintainer or person named in historical material, contact <a href={`mailto:${site.owner.email}?subject=Sabal%20Software%20rights%20or%20correction`}>{site.owner.email}</a>. Please identify the URL or material and the requested correction. Credible requests are reviewed against the source and, where appropriate, corrected, attributed, removed or held.</p>
+
+      <h2>Security</h2>
+      <p>Do not send secrets, malware samples or large binaries by email. Report a security issue with the affected URL, impact and a safe reproduction outline. Old downloads will not be restored before provenance, license, source, hash and malware review.</p>
+    </article>
+  </div>
+</BaseLayout>

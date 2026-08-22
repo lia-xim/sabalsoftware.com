@@ -1,0 +1,31 @@
+---
+interface Props {
+  compact?: boolean;
+  dark?: boolean;
+}
+
+const { compact = false, dark = false } = Astro.props;
+---
+
+<svg
+  class:list={['trace-branch', { compact, dark }]}
+  viewBox="0 0 420 620"
+  role="img"
+  aria-labelledby="trace-title trace-description"
+>
+  <title id="trace-title">A branching evidence trace</title>
+  <desc id="trace-description">A new geometric circuit-like branch connects the build checks.</desc>
+  <path class="trace trace-green" d="M78 18V510M78 108h110l34 34h112M78 214h72l36 36h152M78 326h92l46 46h118M78 444h62l38 38h158" />
+  <path class="trace trace-copper" d="M78 166H30M78 278H22M78 390H42" />
+  <g class="terminals">
+    <circle cx="78" cy="18" r="8" />
+    <circle cx="334" cy="142" r="7" />
+    <circle cx="338" cy="250" r="7" />
+    <circle cx="334" cy="372" r="7" />
+    <circle cx="336" cy="482" r="7" />
+    <circle class="copper" cx="30" cy="166" r="7" />
+    <circle class="copper" cx="22" cy="278" r="7" />
+    <circle class="copper" cx="42" cy="390" r="7" />
+    <circle cx="78" cy="510" r="8" />
+  </g>
+</svg>

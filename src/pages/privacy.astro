@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import { site } from '../config/site.mjs';
+---
+
+<BaseLayout
+  title="Privacy — Sabal Software"
+  description="Privacy information for sabalsoftware.com, a static site hosted on Vercel without analytics, cookies, forms or user accounts."
+  path="/privacy/"
+  noindex
+>
+  <PageIntro title="Privacy" lead="This is a static publication. It does not set analytics cookies, accept account data or run a contact form." meta="Effective 22 August 2026" />
+  <div class="document-wrap">
+    <article class="document-section prose" data-reveal>
+      <h2>Controller</h2>
+      <p><strong>{site.owner.name}</strong><br />Kempener Straße 44<br />40699 Erkrath<br />Germany<br /><a href={`mailto:${site.owner.email}`}>{site.owner.email}</a></p>
+
+      <h2>Hosting and server logs</h2>
+      <p>The site is hosted by Vercel Inc. When a page is requested, the hosting infrastructure may process technical request data such as IP address, date and time, requested path, referrer, user agent, diagnostics and security events to deliver and protect the site. The legal basis is our legitimate interest in reliable and secure publication under Art. 6(1)(f) GDPR.</p>
+      <p>Vercel describes service-generated data, subprocessors and international transfers in its <a href="https://vercel.com/legal/privacy-notice">Privacy Notice</a> and <a href="https://vercel.com/legal/dpa">Data Processing Addendum</a>.</p>
+
+      <h2>No analytics, cookies or form</h2>
+      <p>At launch, sabalsoftware.com does not use web analytics, advertising, tracking pixels, embedded social media, a consent manager, a newsletter, comments, accounts or a contact form. The site does not set first-party application cookies.</p>
+
+      <h2>Email contact</h2>
+      <p>If you contact us by email, we process the information you send to answer the request and handle necessary follow-up. Depending on the request, the basis is Art. 6(1)(b) GDPR or Art. 6(1)(f) GDPR. Legal retention obligations may apply.</p>
+
+      <h2>Rights</h2>
+      <p>Subject to the statutory conditions, data subjects may request access, correction, deletion, restriction, portability or object to processing. Consent can be withdrawn for the future. You also have the right to lodge a complaint with a competent supervisory authority.</p>
+
+      <h2>Changes</h2>
+      <p>This notice is updated when the site's processing changes. Analytics, forms or embedded services must not be added without updating the site configuration and this page first.</p>
+    </article>
+  </div>
+</BaseLayout>
