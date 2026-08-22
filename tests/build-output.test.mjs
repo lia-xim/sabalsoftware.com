@@ -59,3 +59,16 @@ test('internal absolute-path links resolve to routes or build assets', async () 
     }
   }
 });
+test('Vercel contract redirects www to the canonical apex and keeps the launch header gate', async () => {
+  /** @type {{ redirects: { source: string, has: { type: string, value: string }[], destination: string, permanent: boolean }[], headers: { source: string, headers: { key: string, value: string }[] }[] }} */
+  const config = JSON.parse(await readFile(resolve(root, 'vercel.json'), 'utf8'));
+  assert.deepEqual(config.redirects, [
+    {
+      source: '/:path*',
+      has: [{ type: 'host', value: 'www.sabalsoftware.com' }],
+      destination: 'https://sabalsoftware.com/:path*',
+      permanent: true,
+    },
+  ]);
+  assert.equal(config.headers.some((entry) => entry.source === '/(.*)' && entry.headers.some((header) => header.key === 'X-Robots-Tag' && header.value === 'noindex, nofollow')), true);
+});

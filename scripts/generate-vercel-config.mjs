@@ -21,6 +21,14 @@ const config = {
   cleanUrls: false,
   trailingSlash: true,
   headers,
+  redirects: [
+    {
+      source: '/:path*',
+      has: [{ type: 'host', value: 'www.sabalsoftware.com' }],
+      destination: 'https://sabalsoftware.com/:path*',
+      permanent: true,
+    },
+  ],
   rewrites: [
     { source: '/2015/04/:path*', destination: '/api/gone' },
     { source: '/apprendre-le-developpement-de-jeux-videos/:path*', destination: '/api/gone' },

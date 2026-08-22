@@ -22,6 +22,19 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.sabalsoftware.com"
+        }
+      ],
+      "destination": "https://sabalsoftware.com/:path*",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/2015/04/:path*",
