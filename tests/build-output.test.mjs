@@ -72,4 +72,5 @@ test('Vercel contract redirects www to the canonical apex and keeps the launch h
   ]);
   assert.equal(config.headers.some((entry) => entry.source === '/(.*)' && entry.headers.some((header) => header.key === 'X-Robots-Tag' && header.value === 'noindex, nofollow')), true);
   assert.equal(config.rewrites.every((entry) => entry.destination === '/api/gone/'), true);
+  assert.equal(config.rewrites.some((entry) => entry.source === '^/2015/04/(.+)/?$'), true);
 });
