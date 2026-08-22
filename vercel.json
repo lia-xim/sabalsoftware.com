@@ -37,11 +37,55 @@
   ],
   "rewrites": [
     {
+      "source": "/article_bluetooth.php",
+      "destination": "/api/not-found/"
+    },
+    {
+      "source": "/article_buildingKernel26OnRedhat8.php",
+      "destination": "/api/not-found/"
+    },
+    {
+      "source": "/article_debuggingKernelModules.php",
+      "destination": "/api/not-found/"
+    },
+    {
+      "source": "/article_dma_hw.php",
+      "destination": "/api/not-found/"
+    },
+    {
+      "source": "/article_embeddedLinuxSoftware.php",
+      "destination": "/api/not-found/"
+    },
+    {
+      "source": "/article_emulatingLinux.php",
+      "destination": "/api/not-found/"
+    },
+    {
+      "source": "/article_installingGnuCrossCompiler.php",
+      "destination": "/api/not-found/"
+    },
+    {
+      "source": "/article_linuxNetworkDriver.php",
+      "destination": "/api/not-found/"
+    },
+    {
+      "source": "/article_measuringLatencyInLinux.php",
+      "destination": "/api/not-found/"
+    },
+    {
+      "source": "/article_reliableCode.php",
+      "destination": "/api/not-found/"
+    },
+    {
+      "source": "/article_testingInsideUserModeLinux.php",
+      "destination": "/api/not-found/"
+    },
+    {
       "source": "/2015/04/:path(.+)",
       "destination": "/api/gone/"
     },
     {
-      "source": "/apprendre-le-developpement-de-jeux-videos/:path*",
+      "source": "/apprendre-le-developpement-de-jeux-videos/:path(.+)",
       "destination": "/api/gone/"
     },
     {

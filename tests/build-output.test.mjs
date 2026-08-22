@@ -71,6 +71,12 @@ test('Vercel contract redirects www to the canonical apex and keeps the launch h
     },
   ]);
   assert.equal(config.headers.some((entry) => entry.source === '/(.*)' && entry.headers.some((header) => header.key === 'X-Robots-Tag' && header.value === 'noindex, nofollow')), true);
-  assert.equal(config.rewrites.every((entry) => entry.destination === '/api/gone/'), true);
-  assert.equal(config.rewrites.some((entry) => entry.source === '/2015/04/:path(.+)'), true);
+  /** @type {{ actions: Array<{ cohort: string, paths?: string[] }> }} */
+  const legacyManifest = JSON.parse(await readFile(resolve(root, 'evidence', 'legacy-url-actions.json'), 'utf8'));
+  const legacyTechnicalArticlePaths = legacyManifest.actions.find((action) => action.cohort === '2003-2004-technical-articles')?.paths ?? [];
+  for (const source of legacyTechnicalArticlePaths) {
+    assert.deepEqual(config.rewrites.find((entry) => entry.source === source), { source, destination: '/api/not-found/' });
+  }
+  assert.equal(config.rewrites.some((entry) => entry.source === '/2015/04/:path(.+)' && entry.destination === '/api/gone/'), true);
+  assert.equal(config.rewrites.some((entry) => entry.source === '/apprendre-le-developpement-de-jeux-videos/:path(.+)' && entry.destination === '/api/gone/'), true);
 });

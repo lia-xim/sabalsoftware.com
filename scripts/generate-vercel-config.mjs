@@ -1,5 +1,13 @@
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { site } from '../src/config/site.mjs';
+
+/** @type {{ actions: Array<{ cohort: string, paths?: string[] }> }} */
+const legacyManifest = JSON.parse(
+  await readFile(new URL('../evidence/legacy-url-actions.json', import.meta.url), 'utf8'),
+);
+const legacyTechnicalArticlePaths = legacyManifest.actions.find(
+  (action) => action.cohort === '2003-2004-technical-articles',
+)?.paths ?? [];
 
 const headers = [
   {
@@ -30,8 +38,9 @@ const config = {
     },
   ],
   rewrites: [
+    ...legacyTechnicalArticlePaths.map((source) => ({ source, destination: '/api/not-found/' })),
     { source: '/2015/04/:path(.+)', destination: '/api/gone/' },
-    { source: '/apprendre-le-developpement-de-jeux-videos/:path*', destination: '/api/gone/' },
+    { source: '/apprendre-le-developpement-de-jeux-videos/:path(.+)', destination: '/api/gone/' },
     { source: '/downloads/:path*', destination: '/api/gone/' },
     { source: '/download/:path*', destination: '/api/gone/' },
     { source: '/inquiry.php', destination: '/api/gone/' },
