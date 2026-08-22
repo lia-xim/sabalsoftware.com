@@ -3,9 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import { routes } from './src/config/routes.mjs';
 import { site } from './src/config/site.mjs';
 
-const sitemapPaths = new Set(
-  routes.filter((route) => route.indexable).map((route) => route.path),
-);
+const sitemapPaths = new Set(routes.filter((route) => route.indexable).map((route) => route.path));
 
 export default defineConfig({
   site: site.canonicalOrigin,
@@ -14,10 +12,7 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
-  integrations: [
-    sitemap({
-      filter: (page) => sitemapPaths.has(new URL(page).pathname),
-
-    }),
-  ],
+  integrations: site.indexing.enabled
+    ? [sitemap({ filter: (page) => sitemapPaths.has(new URL(page).pathname) })]
+    : [],
 });

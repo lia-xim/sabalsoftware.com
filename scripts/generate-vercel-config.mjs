@@ -9,19 +9,32 @@ const legacyTechnicalArticlePaths = legacyManifest.actions.find(
   (action) => action.cohort === '2003-2004-technical-articles',
 )?.paths ?? [];
 
+const securityHeaders = [
+  {
+    key: 'Content-Security-Policy',
+    value: "default-src 'self'; base-uri 'self'; connect-src 'self'; font-src 'self'; form-action 'none'; frame-ancestors 'none'; frame-src 'none'; img-src 'self' data:; manifest-src 'self'; media-src 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; upgrade-insecure-requests",
+  },
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  { key: 'Permissions-Policy', value: 'camera=(), geolocation=(), microphone=(), payment=(), usb=()' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'DENY' },
+];
+
 const headers = [
   {
     source: '/api/(.*)',
     headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
   },
-  ...(site.indexing.enabled
-    ? []
-    : [
-        {
-          source: '/(.*)',
-          headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
-        },
-      ]),
+  {
+    source: '/(.*)',
+    headers: [
+      ...securityHeaders,
+      ...(site.indexing.enabled
+        ? []
+        : [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }]),
+    ],
+  },
 ];
 
 const config = {
@@ -44,7 +57,7 @@ const config = {
     { source: '/downloads/:path*', destination: '/api/gone/' },
     { source: '/download/:path*', destination: '/api/gone/' },
     { source: '/inquiry.php', destination: '/api/gone/' },
-    { source: '/contact.php', destination: '/api/gone/' }
+    { source: '/contact.php', destination: '/api/gone/' },
   ],
 };
 
