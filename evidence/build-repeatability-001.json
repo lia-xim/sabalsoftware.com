@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "build-repeatability-001",
+  "recordedAt": "2026-08-22T20:48:43.364Z",
+  "command": "npm run build (twice, consecutively)",
+  "runtime": {
+    "node": "v24.15.0",
+    "platform": "win32",
+    "architecture": "x64"
+  },
+  "result": "passed",
+  "classification": "same-environment-repeatability",
+  "runs": [
+    {
+      "sourceTreeSha256": "70443396b6b35b3f4736f057f687604328997d76e349e621fff2de616541b7a3",
+      "outputTreeSha256": "49187b615807fd394e96fd8ff950bf7ff25c9bf4efc5216a533616ac11139d3c",
+      "files": 33,
+      "bytes": 401205
+    },
+    {
+      "sourceTreeSha256": "70443396b6b35b3f4736f057f687604328997d76e349e621fff2de616541b7a3",
+      "outputTreeSha256": "49187b615807fd394e96fd8ff950bf7ff25c9bf4efc5216a533616ac11139d3c",
+      "files": 33,
+      "bytes": 401205
+    }
+  ],
+  "limits": [
+    "Both runs used the same machine, operating system, Node installation and dependency tree.",
+    "The result does not establish independent cross-environment reproducibility.",
+    "No embedded target, historical Linux instruction or historical binary was tested."
+  ]
+}

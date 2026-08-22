@@ -16,7 +16,7 @@ async function text(path) {
 test('route registry contains the required public pages', () => {
   assert.deepEqual(
     routes.map((route) => route.path),
-    ['/', '/notes/build-001/', '/method/', '/history/', '/rights/', '/imprint/', '/privacy/'],
+    ['/', '/labs/', '/notes/build-001/', '/recovery/', '/projects/hypersrc/', '/method/', '/history/', '/rights/', '/imprint/', '/privacy/'],
   );
 });
 
@@ -31,6 +31,9 @@ test('forbidden claims and copied identities are absent', async () => {
     'src/pages/history.astro',
     'src/pages/rights.astro',
     'src/pages/notes/build-001.astro',
+    'src/pages/labs.astro',
+    'src/pages/recovery.astro',
+    'src/pages/projects/hypersrc.astro',
   ];
   const content = (await Promise.all(files.map(text))).join('\n').toLowerCase();
   for (const phrase of ['our former customers', 'official successor', 'formerly sabal software', 'contextter customer']) {

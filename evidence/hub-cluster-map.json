@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "domain": "sabalsoftware.com",
+  "reviewedAt": "2026-08-22",
+  "hub": {
+    "path": "/",
+    "topic": "Embedded Linux Legacy and Reproducibility Lab",
+    "clusters": [
+      {
+        "name": "Lab proof",
+        "hub": "/labs/",
+        "members": ["/notes/build-001/"],
+        "nextAdmissiblePage": "An independently reproduced build or a reviewed, declared-target Embedded Linux experiment."
+      },
+      {
+        "name": "Legacy recovery and provenance",
+        "hub": "/recovery/",
+        "members": ["/history/", "/projects/hypersrc/"],
+        "nextAdmissiblePage": "A rights-cleared source or URL record with independent evidence and a distinct user job."
+      },
+      {
+        "name": "Governance",
+        "hub": "/method/",
+        "members": ["/rights/", "/imprint/", "/privacy/"],
+        "nextAdmissiblePage": "Only when a new review, correction or compliance need exists."
+      }
+    ]
+  },
+  "linkPolicy": {
+    "contextualLinksBeforeGlobalLinks": true,
+    "portfolioFooterLinks": false,
+    "contextterLink": "withheld-until-disclosed-method-use",
+    "reciprocalNetworkLinks": false
+  }
+}

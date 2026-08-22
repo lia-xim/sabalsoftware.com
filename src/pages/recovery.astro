@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import manifest from '../../evidence/legacy-url-actions.json';
+
+const rows = manifest.actions.map((entry) => ({
+  cohort: entry.cohort,
+  paths: entry.paths ?? entry.pathPatterns ?? [entry.pathPattern],
+  action: entry.action,
+  reason: entry.reason,
+}));
+---
+
+<BaseLayout
+  title="Legacy URL recovery decisions — Sabal Software"
+  description="A versioned 404 and 410 decision register for known sabalsoftware.com legacy URL cohorts, with restoration gates and no blanket redirects."
+  path="/recovery/"
+>
+  <PageIntro
+    title="A missing legacy URL is a decision, not a shortcut."
+    lead="This register turns the versioned URL manifest into a reader-facing explanation of what is retired, what remains unresolved and what could be restored later."
+    meta="Recovery contract · manifest reviewed 22 August 2026"
+  />
+  <div class="document-wrap">
+    <article class="document-section prose" data-reveal>
+      <div class="notice">
+        <strong>No blanket redirects</strong>
+        Unknown URLs are not sent to the homepage. A redirect requires a close, rights-safe replacement that satisfies the same user intent.
+      </div>
+
+      <h2>Current cohort decisions</h2>
+      <div class="table-scroll" role="region" aria-label="Legacy URL cohort decisions" tabindex="0">
+        <table class="fact-table recovery-table">
+          <thead><tr><th>Cohort</th><th>Known path or pattern</th><th>Response</th><th>Reason</th></tr></thead>
+          <tbody>
+            {rows.map((row) => row.paths.map((path, index) => (
+              <tr>
+                {index === 0 && <td rowspan={row.paths.length}><code>{row.cohort}</code></td>}
+                <td><code>{path}</code></td>
+                {index === 0 && <td rowspan={row.paths.length}><strong>{row.action}</strong></td>}
+                {index === 0 && <td rowspan={row.paths.length}>{row.reason}</td>}
+              </tr>
+            )))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2>What 404 and 410 mean here</h2>
+      <p><code>404 Not Found</code> is used when no publishable equivalent exists but later rights-safe restoration remains possible. <code>410 Gone</code> is reserved for bounded cohorts deliberately retired because they were unrelated, unsafe, unsupported or presented an identity risk.</p>
+
+      <h2>Restoration gate</h2>
+      <p>A historical technical path can change only when the proposed replacement has a verified source, a documented rights basis, an explicit target environment, a successful reproduction record and a named qualified reviewer. The replacement must answer the old path's user need; topical similarity alone is not enough.</p>
+
+      <h2>Source of truth</h2>
+      <p>The implementation reads from <a href="https://github.com/lia-xim/sabalsoftware.com/blob/main/evidence/legacy-url-actions.json"><code>evidence/legacy-url-actions.json</code></a>. Vercel rewrites for explicit 404 and 410 responses are generated from the same manifest where exact paths are available.</p>
+
+      <p>For the domain cohorts behind these decisions, read <a href="/history/">history and new ownership</a>. For one rights-safe software provenance record, see <a href="/projects/hypersrc/">Hypersrc</a>.</p>
+    </article>
+  </div>
+</BaseLayout>

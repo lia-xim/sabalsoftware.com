@@ -3,11 +3,12 @@ import AxeBuilder from '@axe-core/playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import process from 'node:process';
+import { routes as declaredRoutes } from '../src/config/routes.mjs';
 
 const baseUrl = process.env.QA_BASE_URL ?? 'http://127.0.0.1:4321';
 const artifactsDirectory = resolve(process.env.QA_ARTIFACTS_DIR ?? 'qa-artifacts');
 await mkdir(artifactsDirectory, { recursive: true });
-const routes = ['/', '/notes/build-001/', '/method/', '/history/', '/rights/', '/imprint/', '/privacy/', '/does-not-exist/'];
+const routes = [...declaredRoutes.map((route) => route.path), '/does-not-exist/'];
 const browser = await chromium.launch();
 const evidence = [];
 /** @type {{ viewport: string, action: string, pathname: string, heading: string | null, passed: boolean }[]} */
@@ -32,6 +33,19 @@ for (const viewport of [
     if (route === '/') {
       await page.screenshot({ path: resolve(artifactsDirectory, `home-${viewport.name}.png`), fullPage: false });
       if (viewport.name === 'desktop') {
+        await page.keyboard.press('Tab');
+        const skipLink = page.locator('.skip-link');
+        const skipVisible = await skipLink.isVisible();
+        await page.keyboard.press('Enter');
+        interactions.push({
+          viewport: viewport.name,
+          action: 'Keyboard skip link',
+          pathname: new URL(page.url()).pathname,
+          heading: await skipLink.textContent(),
+          passed: skipVisible && new URL(page.url()).hash === '#main-content',
+        });
+        await page.goto(baseUrl + '/', { waitUntil: 'networkidle' });
+
         await page.locator('a.button[href="/notes/build-001/"]').click();
         await page.waitForURL('**/notes/build-001/');
         const pathname = new URL(page.url()).pathname;
@@ -44,7 +58,8 @@ for (const viewport of [
           passed: pathname === '/notes/build-001/' && heading?.includes('Build 001') === true,
         });
       } else {
-        await page.locator('.mobile-nav summary').click();
+        await page.locator('.mobile-nav summary').focus();
+        await page.keyboard.press('Enter');
         const methodLink = page.locator('.mobile-nav nav a[href="/method/"]');
         const menuVisible = await methodLink.isVisible();
         await page.screenshot({ path: resolve(artifactsDirectory, 'home-mobile-menu.png'), fullPage: false });
@@ -62,6 +77,23 @@ for (const viewport of [
   await context.close();
 }
 
+const noJavaScriptContext = await browser.newContext({
+  viewport: { width: 1024, height: 768 },
+  javaScriptEnabled: false,
+});
+for (const route of declaredRoutes) {
+  const page = await noJavaScriptContext.newPage();
+  const response = await page.goto(baseUrl + route.path, { waitUntil: 'domcontentloaded' });
+  const heading = await page.locator('#main-content h1').textContent();
+  interactions.push({
+    viewport: 'no-javascript',
+    action: 'Core content without JavaScript',
+    pathname: new URL(page.url()).pathname,
+    heading,
+    passed: response?.status() === 200 && Boolean(heading?.trim()),
+  });
+  await page.close();
+}
 await browser.close();
 const failures = evidence.filter((item) => {
   const expectedNavigation404 = item.route === '/does-not-exist/'

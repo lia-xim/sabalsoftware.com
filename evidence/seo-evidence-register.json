@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "domain": "sabalsoftware.com",
+  "reviewedAt": "2026-08-22",
+  "records": [
+    {
+      "id": "preview-index-state",
+      "classification": "Verified",
+      "claim": "The current launch remains preview-only: every response and page emits noindex,nofollow, robots.txt disallows crawling, and no sitemap is published.",
+      "evidence": ["src/config/site.mjs", "tests/build-output.test.mjs", "live HTTP verification 2026-08-22"],
+      "decision": "Keep the gate closed until name-rights clearance and a named qualified Embedded Linux reviewer are documented."
+    },
+    {
+      "id": "route-contract",
+      "classification": "Verified",
+      "claim": "Canonical HTTPS apex URLs, trailing slashes, www redirects, custom 404 responses and bounded 410 cohorts are enforced from central configuration.",
+      "evidence": ["src/config/routes.mjs", "evidence/legacy-url-actions.json", "vercel.json", "live HTTP verification 2026-08-22"],
+      "decision": "Preserve the contract; do not add blanket homepage redirects."
+    },
+    {
+      "id": "build-repeatability-001",
+      "classification": "Verified",
+      "claim": "Two consecutive production builds in the same declared Windows and Node environment produced identical output-tree SHA-256 digests.",
+      "evidence": ["evidence/build-repeatability-001.json"],
+      "decision": "Describe this as same-environment repeatability, not independent reproducibility."
+    },
+    {
+      "id": "hypersrc-provenance",
+      "classification": "Verified",
+      "claim": "Independent FreeBSD and LWN records describe hypersrc as a GPL GTK/GNOME source browser and identify Jim Brooks as author.",
+      "evidence": [
+        "https://man.freebsd.org/cgi/man.cgi?manpath=FreeBSD+5.2.1-RELEASE+and+Ports&query=hypersrc&sektion=1",
+        "https://lwn.net/2001/0208/bylicense.php3"
+      ],
+      "decision": "Publish provenance only; do not host code or binaries."
+    },
+    {
+      "id": "legacy-article-permission",
+      "classification": "Supported",
+      "claim": "An archived 2004 article index states a page-level attribution condition for the listed articles.",
+      "evidence": ["https://web.archive.org/web/20040810104506id_/http://sabalsoftware.com:80/articles.php"],
+      "decision": "Treat as historical rights evidence, not a transfer of company identity, code, logos or all content."
+    },
+    {
+      "id": "search-demand",
+      "classification": "Hypothesis",
+      "claim": "Engineers researching legacy Embedded Linux provenance may value explicit recovery and verification records.",
+      "evidence": ["No Search Console property data, analytics history or paid keyword volume was available."],
+      "decision": "Measure only after launch gates; do not create keyword-variation pages."
+    },
+    {
+      "id": "independent-reproduction",
+      "classification": "Experiment",
+      "claim": "A second operator or independently provisioned environment can recreate the Build 001 output bit for bit.",
+      "evidence": ["Not yet run."],
+      "decision": "Keep the stronger reproducibility claim unproven until the experiment succeeds."
+    },
+    {
+      "id": "stale-free-dns-snapshot",
+      "classification": "Rejected",
+      "claim": "A free local rebuild snapshot reported an old parking IP as the current live state.",
+      "evidence": ["reports/owned-domain-rebuild/evidence-2026-08-22.json", "authoritative DNS and Vercel verification 2026-08-22"],
+      "decision": "Reject as stale/local-routing evidence; authoritative Vercel nameservers and production host checks control."
+    },
+    {
+      "id": "expired-domain-ranking-transfer",
+      "classification": "Rejected",
+      "claim": "Historical links or domain age guarantee rankings or transfer authority to new content.",
+      "evidence": ["No ranking, indexation or traffic evidence supports the claim."],
+      "decision": "Make no ranking promise and evaluate every page on current usefulness and rights-safe evidence."
+    }
+  ]
+}

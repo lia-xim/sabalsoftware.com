@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+---
+
+<BaseLayout
+  title="Embedded Linux and reproducibility labs — Sabal Software"
+  description="Completed lab records with inspectable inputs, commands, observations, evidence and explicit limits."
+  path="/labs/"
+>
+  <PageIntro
+    title="Lab records, including the parts that did not prove enough."
+    lead="Each lab starts with a falsifiable question and ends with evidence, limits and a next decision. Nothing here is a customer case study."
+    meta="Lab index · updated 22 August 2026"
+  />
+  <div class="document-wrap">
+    <article class="document-section prose" data-reveal>
+      <div class="notice">
+        <strong>Current scope</strong>
+        The only completed experiment tests this site's own static build. No embedded target, historical binary or recovered Linux instruction has been tested.
+      </div>
+
+      <h2>Completed</h2>
+      <section class="record-card">
+        <p class="record-status">BUILD 001 · SAME-ENVIRONMENT CHECK PASSED</p>
+        <h3>The site as the specimen</h3>
+        <p>Two consecutive production builds from the same declared source and Windows/Node environment produced the same output-tree digest. That is a repeatability check, not independent cross-environment reproducibility.</p>
+        <p><a href="/notes/build-001/">Inspect method, measurements and limits →</a></p>
+      </section>
+
+      <h2>How a record earns “reproduced”</h2>
+      <ol>
+        <li>The source, build instructions and relevant environment are declared.</li>
+        <li>A second operator or independently provisioned environment reruns the procedure.</li>
+        <li>Outputs are compared at the level claimed by the note.</li>
+        <li>Differences, failures and reviewer identity remain visible.</li>
+      </ol>
+      <p>The stricter wording follows the <a href="https://reproducible-builds.org/docs/definition/">Reproducible Builds definition</a>: another party must be able to recreate bit-for-bit identical artifacts from the same source, environment and instructions.</p>
+
+      <h2>Not yet admitted</h2>
+      <ul>
+        <li>Historical Embedded Linux instructions: blocked on rights, target environment and qualified review.</li>
+        <li>Historical software downloads: blocked on provenance, licensing, integrity and malware review.</li>
+        <li>Performance comparisons: blocked until hardware, workload and repeat-count controls are declared.</li>
+      </ul>
+
+      <p><a href="/method/">Read the evidence method</a> or inspect the <a href="/recovery/">legacy URL decision register</a>.</p>
+    </article>
+  </div>
+</BaseLayout>

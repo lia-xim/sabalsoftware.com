@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../components/BaseLayout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+---
+
+<BaseLayout
+  title="Hypersrc provenance record — Sabal Software"
+  description="What independent FreeBSD, FreshPorts and LWN records establish about the historical hypersrc source browser—and what remains unverified."
+  path="/projects/hypersrc/"
+>
+  <PageIntro
+    title="Hypersrc: a provenance record, not a software download."
+    lead="Independent package and manual records establish a historical GTK/GNOME source browser. This page separates those facts from missing rights, source and security evidence."
+    meta="Historical software record · reviewed 22 August 2026"
+  />
+  <div class="document-wrap">
+    <article class="document-section prose" data-reveal>
+      <div class="notice">
+        <strong>Safety boundary</strong>
+        No archived binary, source archive, logo or former support identity is hosted here. Nothing on this page is an instruction to run historical software on a current system.
+      </div>
+
+      <h2>Verified by independent records</h2>
+      <ul>
+        <li>The <a href="https://man.freebsd.org/cgi/man.cgi?manpath=FreeBSD+5.2.1-RELEASE+and+Ports&query=hypersrc&sektion=1">FreeBSD 5.2.1 ports manual</a> describes <code>hypersrc</code> as a GTK/GNOME source-code browser with a parsed source view, tags and a function tree.</li>
+        <li>The same manual names Jim Brooks as author and states that the software was distributed under the GNU General Public License.</li>
+        <li>An <a href="https://lwn.net/2001/0208/bylicense.php3">LWN license index from February 2001</a> lists hypersrc 3.4.2 as a GPL GTK+/GNOME source browser.</li>
+        <li>The <a href="https://www.freshports.org/devel/hypersrc/">FreshPorts change history</a> records later FreeBSD port activity and a 2003 BROKEN notice because the port installed files into <code>/root</code>.</li>
+      </ul>
+
+      <h2>What these sources do not establish</h2>
+      <ul>
+        <li>They do not prove that any surviving archive is complete, authentic or safe.</li>
+        <li>They do not establish the current operator as author, maintainer or successor.</li>
+        <li>They do not make a historical build compatible with a modern toolchain.</li>
+        <li>They do not clear trademarks, every bundled file or third-party dependency.</li>
+      </ul>
+
+      <h2>Why no download is offered</h2>
+      <p>A GPL statement can support a licensing review, but it does not replace provenance and integrity checks for a specific archive. Before any code could be mirrored, the exact artifact would need a traceable source, checksum, license inventory, malware scan, isolated build environment and qualified technical review.</p>
+
+      <h2>Next admissible experiment</h2>
+      <p>The first safe step is a metadata-only provenance exercise: identify independently held source snapshots, compare checksums where lawful access exists, and document gaps without executing the code. That work remains a hypothesis until a verifiable artifact and reviewer are available.</p>
+
+      <p>See the <a href="/recovery/">legacy URL register</a> for current path decisions and <a href="/method/">the evidence method</a> for the lab's review rules.</p>
+    </article>
+  </div>
+</BaseLayout>

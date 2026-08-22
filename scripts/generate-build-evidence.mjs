@@ -8,7 +8,7 @@ import { routes } from '../src/config/routes.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const record = process.argv.includes('--record');
 const excludedDirectories = new Set(['.git', '.astro', '.vercel', 'dist', 'node_modules', 'qa-artifacts', 'test-results', 'playwright-report']);
-const excludedFiles = new Set(['evidence/build-001.json']);
+const excludedFiles = new Set(['evidence/build-001.json', 'evidence/build-repeatability-001.json']);
 
 /**
  * @typedef {{ absolute: string, relative: string }} FileEntry

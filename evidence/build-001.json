@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "build-001",
   "status": "recorded",
-  "recordedAt": "2026-08-22T16:28:32.095Z",
+  "recordedAt": "2026-08-22T20:48:34.276Z",
   "command": "npm run build",
   "runtime": {
     "node": "v24.15.0",
@@ -11,15 +11,15 @@
   },
   "input": {
     "framework": "Astro 7.2.4",
-    "sourceFiles": 40,
-    "sourceBytes": 775154,
-    "sourceTreeSha256": "6a3aa594761792ee9341ae5f6752d3a22cd1ef915d41cb9e5c07bda5a9f5db59"
+    "sourceFiles": 51,
+    "sourceBytes": 338756,
+    "sourceTreeSha256": "490c20a0f43a7020a430581e5e77dca3af00651d04b5eaaf41d53e1429899636"
   },
   "output": {
-    "publicPages": 7,
-    "files": 31,
-    "bytes": 851931,
-    "treeSha256": "f999fa2063a339951ac30c4d06b721d5def41b91de9a5dc1370c05b9b6b10ff9"
+    "publicPages": 10,
+    "files": 33,
+    "bytes": 401205,
+    "treeSha256": "e5c456e824f7ebac8f1ee5299cbf4ea4597c4ae7fc7fd27d5d7f217418248129"
   },
   "limits": [
     "No embedded target was tested.",

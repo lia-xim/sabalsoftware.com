@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "domain": "sabalsoftware.com",
+  "reviewedAt": "2026-08-22",
+  "launchState": "preview-noindex",
+  "pages": [
+    {"path": "/", "primaryUserJob": "Understand the lab, its evidence boundary and the best next route.", "role": "topic-hub", "action": "strengthen", "launchEligible": true},
+    {"path": "/labs/", "primaryUserJob": "Find completed lab records and see what each result does and does not establish.", "role": "proof-hub", "action": "create", "launchEligible": true},
+    {"path": "/notes/build-001/", "primaryUserJob": "Inspect the method, measurements and limits of the first static-site build record.", "role": "engineering-note", "action": "strengthen", "launchEligible": true},
+    {"path": "/recovery/", "primaryUserJob": "Check why known legacy URL cohorts return 404 or 410 and what would be required to restore one.", "role": "decision-register", "action": "create", "launchEligible": true},
+    {"path": "/projects/hypersrc/", "primaryUserJob": "Verify what independent historical sources establish about hypersrc without downloading unreviewed software.", "role": "provenance-record", "action": "create", "launchEligible": true},
+    {"path": "/method/", "primaryUserJob": "Evaluate how observations, sources, reruns, review and uncertainty are separated.", "role": "method-reference", "action": "strengthen-links", "launchEligible": true},
+    {"path": "/history/", "primaryUserJob": "Distinguish the former publisher, later domain cohorts and the independent 2026 project.", "role": "ownership-history", "action": "strengthen-links", "launchEligible": true},
+    {"path": "/rights/", "primaryUserJob": "Report a rights, attribution or factual issue and understand the correction process.", "role": "rights-contact", "action": "keep", "launchEligible": true},
+    {"path": "/imprint/", "primaryUserJob": "Identify the legally responsible operator and contact details.", "role": "legal-identity", "action": "keep-noindex", "launchEligible": false},
+    {"path": "/privacy/", "primaryUserJob": "Understand what data the static site and its hosting process.", "role": "privacy-notice", "action": "keep-noindex", "launchEligible": false}
+  ]
+}

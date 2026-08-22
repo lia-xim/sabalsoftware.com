@@ -12,6 +12,8 @@
     "prebuild": "npm run config:generate",
     "build:site": "astro build",
     "build": "astro build && node scripts/generate-build-evidence.mjs",
+    "assets:generate": "node scripts/generate-social-card.mjs",
+    "evidence:repeatability": "node scripts/verify-build-repeatability.mjs",
     "evidence:record": "npm run build && node scripts/generate-build-evidence.mjs --record",
     "check": "astro check",
     "test": "node --test tests/*.test.mjs",
