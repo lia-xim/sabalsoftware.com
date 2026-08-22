@@ -60,7 +60,7 @@ test('internal absolute-path links resolve to routes or build assets', async () 
   }
 });
 test('Vercel contract redirects www to the canonical apex and keeps the launch header gate', async () => {
-  /** @type {{ redirects: { source: string, has: { type: string, value: string }[], destination: string, permanent: boolean }[], headers: { source: string, headers: { key: string, value: string }[] }[] }} */
+  /** @type {{ redirects: { source: string, has: { type: string, value: string }[], destination: string, permanent: boolean }[], rewrites: { source: string, destination: string }[], headers: { source: string, headers: { key: string, value: string }[] }[] }} */
   const config = JSON.parse(await readFile(resolve(root, 'vercel.json'), 'utf8'));
   assert.deepEqual(config.redirects, [
     {
@@ -71,4 +71,5 @@ test('Vercel contract redirects www to the canonical apex and keeps the launch h
     },
   ]);
   assert.equal(config.headers.some((entry) => entry.source === '/(.*)' && entry.headers.some((header) => header.key === 'X-Robots-Tag' && header.value === 'noindex, nofollow')), true);
+  assert.equal(config.rewrites.every((entry) => entry.destination === '/api/gone/'), true);
 });

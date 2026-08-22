@@ -30,12 +30,12 @@ const config = {
     },
   ],
   rewrites: [
-    { source: '/2015/04/:path*', destination: '/api/gone' },
-    { source: '/apprendre-le-developpement-de-jeux-videos/:path*', destination: '/api/gone' },
-    { source: '/downloads/:path*', destination: '/api/gone' },
-    { source: '/download/:path*', destination: '/api/gone' },
-    { source: '/inquiry.php', destination: '/api/gone' },
-    { source: '/contact.php', destination: '/api/gone' }
+    { source: '/2015/04/:path*', destination: '/api/gone/' },
+    { source: '/apprendre-le-developpement-de-jeux-videos/:path*', destination: '/api/gone/' },
+    { source: '/downloads/:path*', destination: '/api/gone/' },
+    { source: '/download/:path*', destination: '/api/gone/' },
+    { source: '/inquiry.php', destination: '/api/gone/' },
+    { source: '/contact.php', destination: '/api/gone/' }
   ],
 };
 
