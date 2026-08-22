@@ -99,6 +99,7 @@ test('Vercel contract redirects www to the canonical apex and keeps the launch h
   assert.equal(headerMap.get('X-Content-Type-Options'), 'nosniff');
   assert.equal(headerMap.get('X-Frame-Options'), 'DENY');
   assert.match(headerMap.get('Content-Security-Policy') ?? '', /frame-ancestors 'none'/);
+  assert.match(headerMap.get('Content-Security-Policy') ?? '', /font-src 'self' data:/);
   assert.match(headerMap.get('Content-Security-Policy') ?? '', /script-src-attr 'none'/);
   /** @type {{ actions: Array<{ cohort: string, paths?: string[] }> }} */
   const legacyManifest = JSON.parse(await readFile(resolve(root, 'evidence', 'legacy-url-actions.json'), 'utf8'));
