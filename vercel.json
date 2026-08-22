@@ -37,7 +37,7 @@
   ],
   "rewrites": [
     {
-      "source": "^/2015/04/(.+)/?$",
+      "source": "/2015/04/:path(.+)",
       "destination": "/api/gone/"
     },
     {
