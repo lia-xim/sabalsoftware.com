@@ -125,7 +125,7 @@ await browser.close();
 const failures = evidence.filter((item) => {
   const expectedNavigation404 = item.route === '/does-not-exist/'
     && item.status === 404
-    && item.consoleErrors.every((message) => message.includes('404 (Not Found)'));
+    && item.consoleErrors.every((message) => /responded with a status of 404\b/.test(message));
   const hasRelevantConsoleError = item.consoleErrors.length > 0 && !expectedNavigation404;
   return hasRelevantConsoleError || item.overflow || item.axeViolations.length || (item.route === '/does-not-exist/' ? item.status !== 404 : item.status !== 200);
 });
