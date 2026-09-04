@@ -33,13 +33,13 @@ for (const viewport of [
     if (route === '/') {
       await page.screenshot({ path: resolve(artifactsDirectory, `home-${viewport.name}.png`), fullPage: false });
       if (viewport.name === 'desktop') {
-        const currentWork = page.locator('.publish-section h2');
+        const recordsHeading = page.locator('.records-section h2');
         interactions.push({
           viewport: viewport.name,
-          action: 'Operational work section',
+          action: 'Published records section',
           pathname: new URL(page.url()).pathname,
-          heading: await currentWork.textContent(),
-          passed: (await currentWork.textContent())?.trim() === 'Current work',
+          heading: await recordsHeading.textContent(),
+          passed: (await recordsHeading.textContent())?.trim() === 'Published records',
         });
         await page.keyboard.press('Tab');
         const skipLink = page.locator('.skip-link');
@@ -54,25 +54,25 @@ for (const viewport of [
         });
         await page.goto(baseUrl + '/', { waitUntil: 'networkidle' });
 
-        await page.locator('a.button[href="/notes/build-001/"]').click();
-        await page.waitForURL('**/notes/build-001/');
+        await page.locator('a.button[href="/labs/"]').click();
+        await page.waitForURL('**/labs/');
         const pathname = new URL(page.url()).pathname;
         const heading = await page.locator('#main-content h1').textContent();
         interactions.push({
           viewport: viewport.name,
-          action: 'Primary build-note CTA',
+          action: 'Primary records CTA',
           pathname,
           heading,
-          passed: pathname === '/notes/build-001/' && heading?.includes('Build 001') === true,
+          passed: pathname === '/labs/' && heading?.includes('Lab records') === true,
         });
       } else {
-        const mobileProof = page.locator('.mobile-proof-ledger');
+        const disclosure = page.locator('.disclosure');
         interactions.push({
           viewport: viewport.name,
-          action: 'Mobile proof ledger',
+          action: 'Mobile preview disclosure',
           pathname: new URL(page.url()).pathname,
-          heading: await mobileProof.textContent(),
-          passed: await mobileProof.isVisible() && (await mobileProof.textContent())?.includes('Preview / noindex') === true,
+          heading: await disclosure.textContent(),
+          passed: await disclosure.isVisible() && (await disclosure.textContent())?.includes('Research preview') === true,
         });
         await page.locator('.mobile-nav summary').focus();
         await page.keyboard.press('Enter');

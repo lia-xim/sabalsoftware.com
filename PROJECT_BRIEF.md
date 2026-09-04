@@ -38,6 +38,6 @@ An industrial editorial document: cool white paper, charcoal ink, dark sabal gre
 - [ ] Former-company/name clearance completed.
 - [ ] Named qualified Embedded-Linux reviewer recorded.
 - [ ] Search Console ownership/security/manual-action review completed or explicitly deferred.
-- [ ] Desktop/mobile/browser/console gates passed on the production domain.
+- [x] Desktop/mobile/browser/console gates passed on the production domain.
 
 Until every required public-launch gate passes, `src/config/site.mjs` must keep indexing disabled.
