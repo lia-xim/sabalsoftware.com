@@ -29,7 +29,10 @@
   "linkPolicy": {
     "contextualLinksBeforeGlobalLinks": true,
     "portfolioFooterLinks": false,
-    "contextterLink": "withheld-until-disclosed-method-use",
+    "crawlFoundryLink": {
+      "status": "withheld-until-disclosed-method-use",
+      "destination": "https://crawlfoundry.com/"
+    },
     "reciprocalNetworkLinks": false
   }
 }

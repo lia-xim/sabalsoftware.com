@@ -36,7 +36,7 @@ test('forbidden claims and copied identities are absent', async () => {
     'src/pages/projects/hypersrc.astro',
   ];
   const content = (await Promise.all(files.map(text))).join('\n').toLowerCase();
-  for (const phrase of ['our former customers', 'official successor', 'formerly sabal software', 'contextter customer']) {
+  for (const phrase of ['our former customers', 'official successor', 'formerly sabal software', 'contextter customer', 'crawl foundry customer']) {
     assert.equal(content.includes(phrase), false, `forbidden phrase: ${phrase}`);
   }
 });

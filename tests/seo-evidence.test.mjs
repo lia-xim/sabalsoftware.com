@@ -39,7 +39,7 @@ test('evidence register separates every required confidence class', async () => 
 });
 
 test('hub map has no artificial portfolio or reciprocal link policy', async () => {
-  /** @type {{ hub: { path: string, clusters: Array<{ hub: string, members: string[] }> }, linkPolicy: { portfolioFooterLinks: boolean, reciprocalNetworkLinks: boolean, contextterLink: string } }} */
+  /** @type {{ hub: { path: string, clusters: Array<{ hub: string, members: string[] }> }, linkPolicy: { portfolioFooterLinks: boolean, reciprocalNetworkLinks: boolean, crawlFoundryLink: { status: string, destination: string } } }} */
   const map = await load('evidence/hub-cluster-map.json');
   const mapped = new Set([
     map.hub.path,
@@ -50,7 +50,8 @@ test('hub map has no artificial portfolio or reciprocal link policy', async () =
   }
   assert.equal(map.linkPolicy.portfolioFooterLinks, false);
   assert.equal(map.linkPolicy.reciprocalNetworkLinks, false);
-  assert.equal(map.linkPolicy.contextterLink, 'withheld-until-disclosed-method-use');
+  assert.equal(map.linkPolicy.crawlFoundryLink.status, 'withheld-until-disclosed-method-use');
+  assert.equal(map.linkPolicy.crawlFoundryLink.destination, 'https://crawlfoundry.com/');
 });
 
 test('repeatability record is exact and does not overclaim reproduction', async () => {

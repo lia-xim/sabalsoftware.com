@@ -33,6 +33,14 @@ for (const viewport of [
     if (route === '/') {
       await page.screenshot({ path: resolve(artifactsDirectory, `home-${viewport.name}.png`), fullPage: false });
       if (viewport.name === 'desktop') {
+        const currentWork = page.locator('.publish-section h2');
+        interactions.push({
+          viewport: viewport.name,
+          action: 'Operational work section',
+          pathname: new URL(page.url()).pathname,
+          heading: await currentWork.textContent(),
+          passed: (await currentWork.textContent())?.trim() === 'Current work',
+        });
         await page.keyboard.press('Tab');
         const skipLink = page.locator('.skip-link');
         const skipVisible = await skipLink.isVisible();
@@ -58,6 +66,14 @@ for (const viewport of [
           passed: pathname === '/notes/build-001/' && heading?.includes('Build 001') === true,
         });
       } else {
+        const mobileProof = page.locator('.mobile-proof-ledger');
+        interactions.push({
+          viewport: viewport.name,
+          action: 'Mobile proof ledger',
+          pathname: new URL(page.url()).pathname,
+          heading: await mobileProof.textContent(),
+          passed: await mobileProof.isVisible() && (await mobileProof.textContent())?.includes('Preview / noindex') === true,
+        });
         await page.locator('.mobile-nav summary').focus();
         await page.keyboard.press('Enter');
         const methodLink = page.locator('.mobile-nav nav a[href="/method/"]');
@@ -71,6 +87,17 @@ for (const viewport of [
           passed: menuVisible,
         });
       }
+    }
+    if (route === '/notes/build-001/' && viewport.name === 'desktop') {
+      const methodLink = page.locator('.article-toc a[href="#method"]');
+      await methodLink.click();
+      interactions.push({
+        viewport: viewport.name,
+        action: 'Build note section navigation',
+        pathname: new URL(page.url()).pathname,
+        heading: await page.locator('#method').textContent(),
+        passed: new URL(page.url()).hash === '#method' && (await page.locator('#method').textContent())?.trim() === 'Method',
+      });
     }
     await page.close();
   }

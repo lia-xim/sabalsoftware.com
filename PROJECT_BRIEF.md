@@ -19,7 +19,7 @@ An industrial editorial document: cool white paper, charcoal ink, dark sabal gre
 - No generic software agency, consultancy, or SaaS landing page.
 - No claim of continuity with the former company, authors, customers, products, or support channels.
 - No restored historical article or binary until rights, provenance, safety, and technical review are complete.
-- No Contextter endorsement, customer story, sitewide link, or independent-corroboration claim.
+- No Crawl Foundry endorsement, customer story, sitewide link, or independent-corroboration claim.
 - No analytics, cookies, forms, newsletter, comments, accounts, or advertising at launch.
 
 ## Evidence boundaries

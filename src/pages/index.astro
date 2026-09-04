@@ -17,6 +17,12 @@ import TraceBranch from '../components/TraceBranch.astro';
         <a class="text-link" href="/method/">How this site works <span aria-hidden="true">→</span></a>
       </div>
       <p class="disclosure">Independent new ownership · August 2026</p>
+      <dl class="mobile-proof-ledger" aria-label="Current proof status">
+        <div><dt>Pages</dt><dd>10 public</dd></div>
+        <div><dt>Assets</dt><dd>0 copied</dd></div>
+        <div><dt>Evidence</dt><dd>SHA-256 recorded</dd></div>
+        <div><dt>Launch</dt><dd>Preview / noindex</dd></div>
+      </dl>
     </div>
     <div class="hero-visual" data-reveal>
       <TraceBranch />
@@ -28,6 +34,15 @@ import TraceBranch from '../components/TraceBranch.astro';
       </ul>
     </div>
   </section>
+
+  <div class="preview-rail-wrap">
+    <dl class="preview-rail" aria-label="Current publication status">
+      <div><dt>Status</dt><dd>Public research preview</dd></div>
+      <div><dt>Indexing</dt><dd>Withheld</dd></div>
+      <div><dt>Embedded review</dt><dd>Pending</dd></div>
+      <div><dt>Current scope</dt><dd>Site build only</dd></div>
+    </dl>
+  </div>
 
   <section class="build-section" data-reveal>
     <div class="section-intro">
@@ -46,26 +61,30 @@ import TraceBranch from '../components/TraceBranch.astro';
 
   <div class="publish-wrap">
     <section class="publish-section" data-reveal>
-      <h2>What we publish</h2>
-      <p class="publish-kicker">Reproduction before recommendation. Provenance before preservation.</p>
+      <h2>Current work</h2>
+      <p class="publish-kicker">Completed evidence, maintained records and gates that remain deliberately closed.</p>
       <article class="publish-row">
         <span class="publish-index">01</span>
-        <h3>Repeatable build records</h3>
+        <div class="work-title"><p class="work-status">Completed</p><h3>Build 001</h3></div>
         <p>Commands, environments, output digests and limits from work performed here.</p>
-        <a href="/labs/" aria-label="Browse the lab records">→</a>
+        <a href="/notes/build-001/" aria-label="Read Build 001">→</a>
       </article>
       <article class="publish-row">
         <span class="publish-index">02</span>
-        <h3>Legacy URL recovery</h3>
+        <div class="work-title"><p class="work-status">Maintained</p><h3>Legacy URL recovery</h3></div>
         <p>Versioned 404 and 410 decisions without blanket homepage redirects.</p>
         <a href="/recovery/" aria-label="Inspect the legacy URL recovery register">→</a>
       </article>
       <article class="publish-row">
         <span class="publish-index">03</span>
-        <h3>Software provenance</h3>
+        <div class="work-title"><p class="work-status">Evidence only</p><h3>Hypersrc provenance</h3></div>
         <p>Independent records, unresolved gaps and explicit no-download boundaries.</p>
         <a href="/projects/hypersrc/" aria-label="Read the Hypersrc provenance record">→</a>
       </article>
+      <div class="work-gate">
+        <p class="work-status">Next admissible lab</p>
+        <p>A declared-target Embedded Linux reproduction with a named qualified reviewer. Historical instructions remain unpublished until then.</p>
+      </div>
       <div class="method-flow" aria-label="Observe, record, re-run, review">
         <span>Observe</span><i></i><span>Record</span><i></i><span>Re-run</span><i></i><span>Review</span>
       </div>

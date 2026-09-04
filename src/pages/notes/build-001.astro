@@ -16,22 +16,42 @@ const treeHash = build.output.treeSha256 ?? 'pending first measurement';
   <PageIntro
     title="Build 001: the site as the specimen."
     lead="The first test is deliberately close to home: can this repository produce the same static output twice under one declared environment?"
-    meta="Engineering note · 22 August 2026 · independently produced"
+    meta="Engineering note · 22 August 2026 · same-environment repeatability"
   />
   <div class="document-wrap">
-    <article class="document-section prose" data-reveal>
+    <div class="document-section article-layout" data-reveal>
+      <aside class="article-toc">
+        <p>On this page</p>
+        <nav aria-label="On this page">
+          <a href="#question">Question</a>
+          <a href="#starting-point">Starting point</a>
+          <a href="#method">Method</a>
+          <a href="#observations">Observations</a>
+          <a href="#evidence">Evidence</a>
+          <a href="#limits">Limits</a>
+          <a href="#result">Result</a>
+        </nav>
+      </aside>
+      <article class="prose">
       <div class="notice">
         <strong>Scope boundary</strong>
         This is a same-environment web-build repeatability record. It is not an independently reproduced build and does not test an embedded target, Linux kernel, driver, board-support package or historical Sabal instruction.
       </div>
 
-      <h2>Question</h2>
+      <dl class="record-meta" aria-label="Record status">
+        <div><dt>Classification</dt><dd>Verified · same environment</dd></div>
+        <div><dt>Review</dt><dd>Repository and browser checks</dd></div>
+        <div><dt>Embedded reviewer</dt><dd>Not applicable to this web build</dd></div>
+        <div><dt>Last reviewed</dt><dd>4 September 2026</dd></div>
+      </dl>
+
+      <h2 id="question">Question</h2>
       <p>Can a new Astro site be built from a declared source tree, produce a static bundle with a known route contract, and leave behind enough evidence for another person to inspect what was actually shipped?</p>
 
-      <h2>Starting point</h2>
+      <h2 id="starting-point">Starting point</h2>
       <p>The working directory contained no website implementation. The new repository uses Astro, the official Astro sitemap integration, locally served fonts and a small Vercel function that returns real <code>410 Gone</code> responses for explicitly retired spam cohorts.</p>
 
-      <h2>Method</h2>
+      <h2 id="method">Method</h2>
       <ol>
         <li>Declare every public page and its primary user job in one route registry.</li>
         <li>Keep index state in one validated configuration used by meta robots, <code>robots.txt</code>, sitemap inclusion and Vercel headers.</li>
@@ -42,7 +62,7 @@ const treeHash = build.output.treeSha256 ?? 'pending first measurement';
         <li>Record what the test does not establish.</li>
       </ol>
 
-      <h2>Recorded observations</h2>
+      <h2 id="observations">Recorded observations</h2>
       <dl class="metric-grid">
         <div class="metric"><dt>Status</dt><dd>{build.status}</dd></div>
         <div class="metric"><dt>Recorded</dt><dd>{build.recordedAt ?? 'pending'}</dd></div>
@@ -58,7 +78,7 @@ const treeHash = build.output.treeSha256 ?? 'pending first measurement';
         <span class="mono" role="status" aria-live="polite" data-copy-status>{recorded ? 'Digest ready.' : 'First measurement pending.'}</span>
       </div>
 
-      <h2>Code and build evidence</h2>
+      <h2 id="evidence">Code and build evidence</h2>
       <p>The committed build record is <a href="https://github.com/lia-xim/sabalsoftware.com/blob/main/evidence/build-001.json">evidence/build-001.json</a>. The two-run comparison is <a href="https://github.com/lia-xim/sabalsoftware.com/blob/main/evidence/build-repeatability-001.json">evidence/build-repeatability-001.json</a>. Every deployed build also emits <a href="/build-evidence.json">/build-evidence.json</a>.</p>
       <p>Two consecutive builds in the recorded Windows/Node environment produced the same output-tree digest. This supports repeatability on that environment only.</p>
       <pre class="code-frame"><code>npm ci
@@ -66,16 +86,21 @@ npm run check
 npm run build
 npm test</code></pre>
 
-      <h2>Limits</h2>
+      <h2 id="limits">Limits</h2>
       <ul>
         {build.limits.map((limit) => <li>{limit}</li>)}
         <li>A successful build does not prove browser quality, DNS correctness, HTTPS, indexation or the safety of historical Linux material.</li>
         <li>Build timing is not claimed as a benchmark because this run was not performed in a controlled hardware environment.</li>
       </ul>
 
-      <h2>Result</h2>
+      <h2 id="result">Result</h2>
       <p>{recorded ? 'The first production bundle was recorded, then rebuilt consecutively with an identical output-tree digest in the same environment. Independent cross-environment reproduction remains unproven.' : 'The method is in place, but the first production measurement has not yet been recorded. This page will not claim success early.'}</p>
-    </article>
+      <nav class="record-navigation" aria-label="Lab record navigation">
+        <a href="/labs/">← All lab records</a>
+        <a href="/method/">Evidence method →</a>
+      </nav>
+      </article>
+    </div>
   </div>
   <script is:inline>
     const button = document.querySelector('[data-copy]');
